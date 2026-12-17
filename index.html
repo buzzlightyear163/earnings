@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EARNINGS — Every coin reports earnings</title>
+<meta name="claude:search" content="First-screen preview of the EARNINGS website, a Solana memecoin tool where you paste a contract address and an AI CFO files the coin's 24-hour earnings report. It looks like a printed financial statement on cream ledger paper, with a scrolling ticker tape, tabular figures and rubber BEAT, MISS and IPO stamps. Includes an earnings calendar of today's coins.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Besley:wght@400;600;800;900&family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Plan: an earnings release printed on ledger paper. Accounting conventions carry the structure: ruled lines, double rule under totals, negatives in red parentheses, rubber stamps for the verdict. */
+:root{color-scheme:light;--paper:#F1EBDA;--sheet:#FBF8F0;--ink:#1B2333;--mute:#5C6370;--rule:#C9D7C6;--hair:#D9D1BC;--margin:#DB8A82;--beat:#19704A;--miss:#B3271F;--ipo:#2E4A9A;--serif:"Besley",Georgia,serif;--sans:"IBM Plex Sans",system-ui,sans-serif;--cond:"IBM Plex Sans Condensed","IBM Plex Sans",sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip;font-variant-numeric:tabular-nums lining-nums}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:clamp(16px,3vw,32px)}
+.scroll{overflow-x:auto}
+:focus-visible{outline:2px solid var(--ipo);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.tape{background:var(--ink);color:#EDE7D6;font:500 14px/1 var(--cond);height:36px;overflow:hidden;display:flex;align-items:center;white-space:nowrap}
+.tape-run{display:inline-flex;flex:none;width:max-content;animation:run 60s linear infinite;will-change:transform}
+.tape-run *{flex:none}
+.tape:hover .tape-run{animation-play-state:paused}
+.tick{display:inline-flex;align-items:center;gap:8px;padding:0 22px;border-right:1px solid #343D50}
+.tick b{font-weight:600;letter-spacing:.02em;color:#fff}
+.tick .up{color:#6FD39E}.tick .dn{color:#FF8A80}.tick .ipo{color:#A9B8F0}
+.tick i{font-style:normal;font-size:11px;padding:3px 6px;border:1px solid currentColor;border-radius:2px;line-height:1}
+@keyframes run{to{transform:translateX(-50%)}}
+</style>
+<div class="tape" aria-label="Today's reports, ticker">
+  <div class="tape-run" id="tape"></div>
+</div>
+
+<style>
+.mast{border-bottom:1px solid var(--ink)}
+.mast .wrap{display:flex;align-items:center;gap:28px;height:72px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
+.brand svg{width:36px;height:36px;flex:none}
+.brand span{font:900 23px/1 var(--serif);letter-spacing:.06em}
+.nav{display:flex;gap:24px;margin-left:12px}
+.nav a{color:var(--ink);text-decoration:none;font-size:15px;padding:6px 0;border-bottom:1px solid transparent}
+.nav a:hover,.nav a[aria-current]{border-bottom-color:var(--ink)}
+.dateline{margin-left:auto;text-align:right;font-size:13px;color:var(--mute);line-height:1.35}
+.dateline strong{display:block;color:var(--ink);font-weight:500;font-size:14px}
+@media(max-width:600px){.dateline .d{display:none}}
+.live{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--beat);margin-right:6px;vertical-align:1px;animation:blink 2.4s ease-in-out infinite}
+@keyframes blink{50%{opacity:.25}}
+@media(max-width:860px){.nav{display:none}}
+</style>
+<header class="mast">
+  <div class="wrap">
+    <a class="brand" href="#" aria-label="EARNINGS home">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="9" fill="#1B2333"/><rect x="13" y="12" width="7" height="40" fill="#FBF8F0"/><rect x="13" y="12" width="38" height="9" fill="#3FB37A"/><rect x="13" y="27.5" width="25" height="9" fill="#FBF8F0"/><rect x="13" y="43" width="31" height="9" fill="#FBF8F0"/></svg>
+      <span>EARNINGS</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#calendar" aria-current="page">Earnings calendar</a>
+      <a href="#file">File a report</a>
+      <a href="#">Our own report</a>
+      <a href="#">How it's counted</a>
+    </nav>
+    <div class="dateline"><strong><span class="live" aria-hidden="true"></span>Reporting live</strong><span class="d">Thursday 17 December 2026</span></div>
+  </div>
+</header>
+
+<style>
+.hero{padding-block:clamp(28px,3.5vw,44px) clamp(40px,5vw,64px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,64px);align-items:center}
+.hero h1{font:800 clamp(42px,5.4vw,70px)/1.02 var(--serif);letter-spacing:-.015em;margin:0 0 22px}
+.lede{font-size:18px;line-height:1.6;max-width:30em;margin:0 0 30px;color:#2E3646}
+.file{display:flex;border:1.5px solid var(--ink);background:var(--sheet);border-radius:4px;overflow:hidden;max-width:520px}
+.file input{flex:1;border:0;background:transparent;font:16px var(--sans);padding:0 16px;height:56px;color:var(--ink)}
+.file input:focus{outline:none}
+.file:focus-within{box-shadow:0 0 0 3px #2E4A9A33}
+.file button{border:0;background:var(--ink);color:var(--sheet);font:600 16px var(--sans);padding:0 24px;cursor:pointer;min-height:56px}
+.file button:hover{background:#2A3550}
+.status{font-size:13.5px;color:var(--mute);margin:12px 0 0;min-height:1.5em}
+.sources{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:30px 0 0;padding-top:18px;border-top:1px solid var(--hair);font-size:14px;max-width:520px}
+.sources dt{color:var(--mute)}
+.sources dd{margin:0}
+@media(max-width:960px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="hero" id="file">
+  <div class="wrap">
+    <div>
+      <h1>Every coin reports earnings.</h1>
+      <p class="lede">Paste a contract address. An AI CFO files the coin's last 24 hours like a quarterly report: what it earned, how it traded, and whether it beat or missed the day before.</p>
+      <form class="file" id="fileForm" autocomplete="off">
+        <label for="ca" class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Contract address</label>
+        <input id="ca" name="ca" placeholder="Paste a contract address" spellcheck="false">
+        <button type="submit">File report</button>
+      </form>
+      <p class="status" id="status" aria-live="polite"></p>
+      <dl class="sources">
+        <dt>Revenue</dt><dd>Creator fees, read from every trade on chain</dd>
+        <dt>Volume, price</dt><dd>DexScreener and GeckoTerminal, hour by hour</dd>
+        <dt>Holders</dt><dd>Helius</dd>
+      </dl>
+    </div>
+
+    <style>
+    .sheet{position:relative;background:var(--sheet);border:1px solid var(--hair);border-radius:3px;padding:26px 30px 22px 54px;box-shadow:0 1px 0 #E6DECA,0 18px 40px -22px #6B5B3366,0 3px 8px -4px #6B5B3333}
+    .sheet::before{content:"";position:absolute;top:0;bottom:0;left:30px;width:5px;border-left:1px solid var(--margin);border-right:1px solid var(--margin);opacity:.75}
+    .sh-top{padding:0 250px 14px 0;border-bottom:2px solid var(--ink);min-height:124px}
+    .sh-sym{font:900 40px/1 var(--serif);letter-spacing:.01em}
+    .sh-name{font-size:14px;color:var(--mute);margin-top:6px}
+    .sh-period{font-size:13px;color:var(--mute);line-height:1.45;margin-top:12px}
+    .sh-period b{color:var(--ink);font-weight:500}
+    .stmt{width:100%;border-collapse:collapse;margin-top:6px;font-size:15px}
+    .stmt th{font:500 12.5px/1.3 var(--sans);color:var(--mute);text-align:right;padding:10px 0 8px 12px;border-bottom:1px solid var(--rule)}
+    .stmt th:first-child{text-align:left;padding-left:0}
+    .stmt td{padding:10px 0 9px 12px;border-bottom:1px solid var(--rule);text-align:right;white-space:nowrap}
+    .stmt td:first-child{text-align:left;padding-left:0;white-space:normal}
+    .stmt .lead td{font:600 17px var(--sans)}
+    .stmt .lead td:first-child{font-weight:600}
+    .stmt .eps td{border-bottom:3px double var(--ink);font-weight:600}
+    .stmt small{display:block;font-size:12.5px;color:var(--mute);font-weight:400}
+    .pos{color:var(--beat)}.neg{color:var(--miss)}
+    .pend{color:var(--mute);font-style:italic;font-weight:400}
+    .cfo{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;margin-top:20px}
+    .cfo-badge{width:44px;height:44px;border-radius:50%;background:var(--ink);color:var(--sheet);display:grid;place-items:center;font:800 15px var(--serif)}
+    .cfo p{margin:0;font:400 16px/1.6 var(--serif)}
+    .cfo .who{font:500 13px var(--sans);color:var(--mute);margin-bottom:4px}
+    .sh-foot{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:20px;padding-top:14px;border-top:1px solid var(--hair)}
+    .btn{font:600 14px var(--sans);border:1.5px solid var(--ink);background:transparent;color:var(--ink);border-radius:4px;padding:0 16px;min-height:44px;cursor:pointer}
+    .btn.solid{background:var(--ink);color:var(--sheet)}
+    .sh-note{margin-left:auto;font-size:12.5px;color:var(--mute)}
+    .stamp{position:absolute;right:22px;top:18px;width:250px;transform:rotate(-7deg);pointer-events:none;opacity:0;animation:thunk .5s cubic-bezier(.2,1.6,.4,1) .7s forwards;mix-blend-mode:multiply}
+    @keyframes thunk{0%{opacity:0;transform:rotate(-13deg) scale(1.6)}60%{opacity:1}100%{opacity:1;transform:rotate(-7deg) scale(1)}}
+    @media (prefers-reduced-motion:reduce){.stamp{opacity:1}}
+    @media(max-width:600px){.sheet{padding:20px 16px 18px 34px}.sheet::before{left:14px}.sh-top{padding-right:0;min-height:0;padding-top:96px}.stamp{width:178px;right:10px;top:10px}.sh-sym{font-size:32px}.sh-note{margin-left:0}}
+    </style>
+    <article class="sheet" aria-label="Sample earnings report for PINO">
+      <div class="sh-top">
+          <div class="sh-sym">$PINO</div>
+          <div class="sh-name">Pino, on PumpSwap</div>
+          <div class="sh-period"><b>24-hour report</b><br>Period ended 17 Dec 2026, 20:00 CET</div>
+      </div>
+
+      <svg class="stamp" viewBox="0 0 220 120" aria-label="Result: beat">
+        <defs>
+          <filter id="ink" x="-10%" y="-10%" width="120%" height="120%">
+            <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="7" result="n"/>
+            <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -0.9 1.45" result="speck"/>
+            <feComposite in="SourceGraphic" in2="speck" operator="in" result="inked"/>
+            <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="3" result="w"/>
+            <feDisplacementMap in="inked" in2="w" scale="3.5"/>
+          </filter>
+        </defs>
+        <g filter="url(#ink)" fill="none" stroke="#19704A">
+          <rect x="5" y="5" width="210" height="110" rx="8" stroke-width="7"/>
+          <rect x="16" y="16" width="188" height="88" rx="4" stroke-width="2"/>
+          <text x="110" y="74" text-anchor="middle" fill="#19704A" stroke="none" font-family="Besley, Georgia, serif" font-weight="900" font-size="62" letter-spacing="5">BEAT</text>
+          <text x="110" y="95" text-anchor="middle" fill="#19704A" stroke="none" font-family="IBM Plex Sans Condensed, sans-serif" font-weight="600" font-size="14" letter-spacing="1.2">+717% VS PRIOR 24H</text>
+        </g>
+      </svg>
+
+      <div class="scroll">
+      <table class="stmt">
+        <thead><tr><th>In SOL unless stated</th><th>This period</th><th>Prior period</th><th>Change</th></tr></thead>
+        <tbody>
+          <tr class="lead"><td>Revenue<small>Creator fees earned</small></td><td>76.1</td><td>9.3</td><td class="pos">+717%</td></tr>
+          <tr><td>Trading volume</td><td>$1.76M</td><td>$216K</td><td class="pos">+717%</td></tr>
+          <tr><td>Market cap at close</td><td>$3.51M</td><td>$1.90M</td><td class="pos">+85%</td></tr>
+          <tr><td>New holders, net</td><td class="pend">Helius</td><td class="pend">Helius</td><td></td></tr>
+          <tr class="eps"><td>EPS<small>Fees per 1M tokens</small></td><td>0.0761</td><td>0.0093</td><td class="pos">+717%</td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <div class="cfo">
+        <div class="cfo-badge" aria-hidden="true">CFO</div>
+        <div>
+          <div class="who">Earnings call, AI CFO</div>
+          <p>Revenue rose more than eightfold as volume came back to the pool. At this market cap the creator fee is 0.25% of every trade, so revenue moved one for one with volume. We expect some of today's flow to fade and guide for 35 to 50 SOL over the next 24 hours.</p>
+        </div>
+      </div>
+
+      <div class="sh-foot">
+        <button class="btn solid" type="button">Share report card</button>
+        <button class="btn" type="button">Copy link</button>
+        <span class="sh-note">Preview with real figures from 17 Dec. Guidance is written by the AI.</span>
+      </div>
+    </article>
+  </div>
+</section>
+
+<style>
+.cal{background:var(--sheet);border-top:1px solid var(--ink);padding-block:40px 64px}
+.cal-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 24px;margin-bottom:18px}
+.cal h2{font:800 clamp(28px,3vw,38px)/1.1 var(--serif);margin:0}
+.cal-head p{margin:0;color:var(--mute);font-size:15px}
+.board{width:100%;border-collapse:collapse;font-size:15px}
+.board th{font:500 13px/1.3 var(--sans);color:var(--mute);text-align:right;padding:10px 0 10px 16px;border-bottom:2px solid var(--ink);white-space:nowrap}
+.board th:first-child,.board td:first-child{text-align:left;padding-left:0}
+.board td{padding:14px 0 14px 16px;border-bottom:1px solid var(--rule);text-align:right;white-space:nowrap;vertical-align:middle}
+.board tr:hover td{background:#F4F0E3}
+.coin b{font:800 17px var(--serif);letter-spacing:.01em}
+.coin span{display:block;font-size:13px;color:var(--mute)}
+.coin em{font-style:normal;font-size:12px;color:#8A5A00;background:#F6E7C4;border-radius:3px;padding:1px 6px;margin-left:8px;vertical-align:2px}
+.mini{display:inline-block;font:900 13px/1 var(--serif);letter-spacing:.12em;padding:6px 9px 5px;border:2px solid currentColor;border-radius:3px;transform:rotate(-4deg)}
+.mini.BEAT{color:var(--beat)}.mini.MISS{color:var(--miss)}.mini.IPO{color:var(--ipo)}
+.cal-foot{margin-top:14px;font-size:13px;color:var(--mute)}
+@media(max-width:700px){.board th:nth-child(3),.board td:nth-child(3),.board th:nth-child(5),.board td:nth-child(5),.board th:nth-child(6),.board td:nth-child(6),.board th:nth-child(7),.board td:nth-child(7){display:none}.board td,.board th{padding-left:10px}.board td.coin{white-space:normal}.coin em{display:table;margin:4px 0 2px}}
+</style>
+<section class="cal" id="calendar">
+  <div class="wrap">
+    <div class="cal-head">
+      <h2>Earnings calendar</h2>
+      <p>Today's trending coins and their 24-hour reports, biggest beats first.</p>
+    </div>
+    <div class="scroll">
+      <table class="board">
+        <thead><tr><th>Coin</th><th>Revenue, 24h</th><th>Prior 24h</th><th>Change</th><th>EPS</th><th>Fee rate</th><th>Market cap</th><th>Result</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <p class="cal-foot">Revenue in SOL at SOL $57.90. IPO means the coin migrated less than 24 hours ago, so this is its first report. Figures from 17 Dec 2026, 20:20 CET.</p>
+  </div>
+</section>
+
+<script>
+{
+const rows = [
+  {s:"PINO",n:"Pino",rev:76.1,pr:9.3,ch:717,eps:"0.0761",rate:"0.25%",cap:"$3.51M",r:"BEAT"},
+  {s:"ASSTRA",n:"GPT Astra 6.3",rev:486.2,eps:"0.486",rate:"0.90%",cap:"$100K",r:"IPO",flag:"Bot-heavy volume"},
+  {s:"SHIBU",n:"SHIBU",rev:124.8,eps:"0.125",rate:"0.95%",cap:"$60.4K",r:"IPO"},
+  {s:"PUMPERS",n:"Pumpers World",rev:67.6,eps:"0.0676",rate:"0.95%",cap:"$80.0K",r:"IPO"},
+  {s:"SI-02",n:"AgenC SI-02",rev:34.4,eps:"0.0344",rate:"0.90%",cap:"$92.5K",r:"IPO"},
+  {s:"BITCAT",n:"Bitcoin Cat",rev:6.5,eps:"0.0065",rate:"0.85%",cap:"$153K",r:"IPO"},
+  {s:"AgenC",n:"AgenC",rev:168.7,pr:643.7,ch:-74,eps:"0.169",rate:"0.35%",cap:"$2.81M",r:"MISS"},
+  {s:"PARTY",n:"Afterparty",rev:16.6,pr:120.5,ch:-86,eps:"0.0166",rate:"0.90%",cap:"$89.5K",r:"MISS"}
+];
+const f = v => v.toLocaleString("en-US",{minimumFractionDigits:1,maximumFractionDigits:1});
+const chg = c => c == null ? '<span class="pend">—</span>' : c > 0 ? `<span class="pos">+${c}%</span>` : `<span class="neg">(${Math.abs(c)}%)</span>`;
+document.getElementById("rows").innerHTML = rows.map(x => `<tr>
+  <td class="coin"><b>$${x.s}</b>${x.flag ? `<em>${x.flag}</em>` : ""}<span>${x.n}</span></td>
+  <td>${f(x.rev)}</td><td>${x.pr == null ? "—" : f(x.pr)}</td><td>${chg(x.ch)}</td>
+  <td>${x.eps}</td><td>${x.rate}</td><td>${x.cap}</td>
+  <td><span class="mini ${x.r}">${x.r}</span></td></tr>`).join("");
+
+const cls = {BEAT:"up",MISS:"dn",IPO:"ipo"};
+const ticks = rows.map(x => `<span class="tick"><b>$${x.s}</b><span>${f(x.rev)} SOL</span><span class="${cls[x.r]}">${x.ch == null ? "first report" : (x.ch > 0 ? "▲ +" : "▼ ") + x.ch + "%"}</span><i class="${cls[x.r]}">${x.r}</i></span>`).join("") + `<span class="tick"><b>SOL</b><span>$57.90</span></span>`;
+document.getElementById("tape").innerHTML = ticks + ticks;
+
+document.getElementById("fileForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const v = document.getElementById("ca").value.trim();
+  document.getElementById("status").textContent = v ? "Live filing connects in the build. This preview shows PINO's report." : "Paste a contract address to file a report.";
+});
+}
+</script>
+</body>
+</html>
