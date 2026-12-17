@@ -191,6 +191,13 @@ const Engine = (() => {
     if (rate) s.push(`At a ${usd(r.mcap)} market cap the creator fee is ${rate} of every trade.`);
     if (r.botHeavy) s.push(`The average trade was $${r.avgTrade.toFixed(0)} across ${(r.trades24 / 1000).toFixed(0)}K trades, so a large share of this volume looks automated.`);
     let pace = null;
+    if (r.ageH != null && r.ageH < 24 && r.revenue > 0) {
+      const daily = r.revenue / Math.max(1, r.ageH) * 24;
+      s.push(`Since listing, fees are running at about ${f(daily)} SOL a day.`);
+      const mid = daily * 0.5, low = mid * 0.85, high = mid * 1.15;
+      s.push(`New listings usually cool off, so we guide for ${f(low)} to ${f(high)} SOL over the next 24 hours.`);
+      return { text: s.join(" "), low, high };
+    }
     if (r.hourly && r.revenue > 0) {
       pace = (r.last6 * 4) / r.revenue;
       if (pace > 1.25) s.push("The last six hours ran ahead of the daily pace.");
