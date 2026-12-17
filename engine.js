@@ -53,12 +53,14 @@ const Engine = (() => {
     throw new Error("RPC busy");
   }
   // GeckoTerminal allows ~30 calls a minute: space calls out.
+  // A report someone asked for skips the background queue.
   let gtNext = 0;
-  async function gt(path) {
-    for (let k = 0; k < 3; k++) {
-      const slot = Math.max(Date.now(), gtNext); gtNext = slot + 2600;
+  async function gt(path, priority) {
+    for (let k = 0; k < 4; k++) {
+      const slot = priority ? Date.now() : Math.max(Date.now(), gtNext);
+      if (!priority) gtNext = slot + 2600;
       await sleep(slot - Date.now());
-      try { return await getJSON(GT + path, { headers: { accept: "application/json" } }); } catch (e) { gtNext = Date.now() + 6000 * (k + 1); }
+      try { return await getJSON(GT + path, { headers: { accept: "application/json" } }); } catch (e) { gtNext = Date.now() + 6000 * (k + 1); if (priority) await sleep(2500 * (k + 1)); }
     }
     throw new Error("GeckoTerminal busy");
   }
@@ -105,7 +107,7 @@ const Engine = (() => {
     return { amm, curve, p: amm || curve };
   }
 
-  async function report(ca, pairsIn) {
+  async function report(ca, pairsIn, opts = {}) {
     ca = ca.trim();
     if (!/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(ca)) throw new Error("That doesn't look like a Solana contract address.");
     const pairs = pairsIn || await getJSON(DS + "/tokens/v1/solana/" + ca);
@@ -121,7 +123,7 @@ const Engine = (() => {
     let hourly = false;
     if (amm) {
       try {
-        const g = await gt(`/networks/solana/pools/${amm.pairAddress}/ohlcv/hour?aggregate=1&limit=49&currency=usd`);
+        const g = await gt(`/networks/solana/pools/${amm.pairAddress}/ohlcv/hour?aggregate=1&limit=49&currency=usd`, opts.priority);
         const cur = Math.floor(now / 36e5) * 3600;
         for (const c of g.data.attributes.ohlcv_list) {
           const i = 47 - Math.round((cur - c[0]) / 3600);

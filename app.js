@@ -39,7 +39,7 @@
     fig.dataset.status = r.status;
     $("#callText").textContent = r.call?.text || "";
     const g = $("#guide");
-    if (r.call?.low != null) { g.hidden = false; g.textContent = `Guidance ${fmt.sol(r.call.low)} to ${fmt.sol(r.call.high)} SOL`; }
+    if (r.call?.low != null) { g.hidden = false; g.textContent = `Guidance ${r.call.low.toFixed(1)} to ${r.call.high.toFixed(1)} SOL for the next 24 hours`; }
     else g.hidden = true;
     $("#callWho").textContent = `$${r.sym} earnings call`;
     document.title = `$${r.sym} ${r.status === "IPO" ? "files its first report" : r.status.toLowerCase()} — Earnings`;
@@ -65,7 +65,7 @@
     $("#fileBtn").disabled = true; $("#fileBtn").textContent = "Filing…";
     filingState(ca);
     try {
-      const r = await Engine.report(ca);
+      const r = await Engine.report(ca, null, { priority: true });
       r.call = Engine.cfoCall(r);
       showReport(r);
       upsert(r); save(); renderRegister(); renderTape();

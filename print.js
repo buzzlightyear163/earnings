@@ -139,7 +139,8 @@ const Print = (() => {
     const figs = [[usd(r.volume), "Volume"], [usd(r.mcap), "Market cap"], [rate(r.bps), "Creator fee"], [trades, r.holders == null ? "Trades" : "New holders"]];
     const name = r.name && r.name.length > 30 ? r.name.slice(0, 29) + "…" : r.name;
     const hr = r.hourlyRev && r.hourlyRev.length === 48 ? r.hourlyRev : new Array(48).fill(0);
-    return { c, sym, change, revenue, figs, name, hr, pending };
+    const noHours = !pending && !hr.some(v => v > 0);
+    return { c, sym, change, revenue, figs, name, hr, pending, noHours };
   }
   const T = (x, y, size, txt, o = "") => `<text x="${x}" y="${y}" font-size="${size}" ${o}>${txt}</text>`;
   const SANS = `font-family="Geist, Arial, sans-serif"`, SERIF = `font-family="'Bodoni Moda', Didot, Georgia, serif"`;
@@ -163,9 +164,9 @@ const Print = (() => {
   ${T(86, 294, 16.5, "Revenue from creator fees", `fill="${MUTE}" ${SANS}`)}
   ${T(80, 380, P.pending ? 80 : 106, P.revenue, `fill="${TEXT}" ${SERIF} font-weight="600" letter-spacing="-2"`)}
   ${T(86, 420, 20, P.change, `${SANS}`)}
-  ${strip(P.hr, c, 86, 446, 548, 52)}
+  ${P.noHours ? T(86, 486, 15, "Hour-by-hour figures were not available for this period.", `fill="${MUTE}" ${SANS}`) : strip(P.hr, c, 86, 446, 548, 52)}
   <line x1="86" y1="499" x2="634" y2="499" stroke="${TEXT}" stroke-opacity=".25"/>
-  ${T(86, 518, 13, "Prior 24h, by hour", `fill="${MUTE}" ${SANS}`)}${T(360, 518, 13, "This period", `fill="${MUTE}" ${SANS}`)}
+  ${P.noHours ? "" : T(86, 518, 13, "Prior 24h, by hour", `fill="${MUTE}" ${SANS}`) + T(360, 518, 13, "This period", `fill="${MUTE}" ${SANS}`)}
   <line x1="86" y1="544" x2="1114" y2="544" stroke="${TEXT}" stroke-opacity=".22"/>
   ${P.figs.map((f, i) => T(86 + i * 196, 584, 27, esc(f[0]), `fill="${TEXT}" ${SANS} font-weight="600"`) + T(86 + i * 196, 607, 14.5, esc(f[1]), `fill="${MUTE}" ${SANS}`)).join("")}
   ${T(904, 584, 46, "The AI CFO", `fill="${TEXT}" font-family="'Mrs Saint Delafield', 'Brush Script MT', cursive"`)}
@@ -190,7 +191,7 @@ const Print = (() => {
   ${T(84, 700, 21, "Revenue from creator fees", `fill="${MUTE}" ${SANS}`)}
   ${T(78, 796, P.pending ? 84 : 112, P.revenue, `fill="${TEXT}" ${SERIF} font-weight="600" letter-spacing="-2"`)}
   ${T(84, 840, 22, P.change, `${SANS}`)}
-  ${strip(P.hr, c, 84, 866, 552, 56)}
+  ${P.noHours ? T(84, 906, 17, "Hour-by-hour figures were not available.", `fill="${MUTE}" ${SANS}`) : strip(P.hr, c, 84, 866, 552, 56)}
   <line x1="84" y1="923" x2="636" y2="923" stroke="${TEXT}" stroke-opacity=".25"/>
   <line x1="84" y1="950" x2="636" y2="950" stroke="${TEXT}" stroke-opacity=".22"/>
   ${P.figs.map((f, i) => T(84 + i * 140, 990, 26, esc(f[0]), `fill="${TEXT}" ${SANS} font-weight="600"`) + T(84 + i * 140, 1014, 15, esc(f[1]), `fill="${MUTE}" ${SANS}`)).join("")}

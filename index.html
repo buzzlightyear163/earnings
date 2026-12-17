@@ -123,8 +123,8 @@ button,input{font:inherit;color:inherit}
     @keyframes drawloop{to{stroke-dashoffset:0}}
     .st{opacity:0;animation:thunk .42s cubic-bezier(.2,1.7,.45,1) 1.35s forwards;transform-box:fill-box;transform-origin:center}
     @keyframes thunk{0%{opacity:0;scale:1.7}55%{opacity:1}100%{opacity:1;scale:1}}
-    .filing{position:absolute;inset:0;display:grid;place-items:center;background:var(--note);border-radius:6px;text-align:center}
-    .filing svg{position:absolute;inset:8% auto auto 50%;width:62%;translate:-50% 0;opacity:.35}
+    .filing{position:absolute;inset:0;display:grid;place-items:center;background:var(--note);border-radius:6px;text-align:center;overflow:hidden;border:1px solid var(--rule)}
+    .filing svg{position:absolute;top:50%;left:50%;width:min(70%,420px);translate:-50% -50%;opacity:.28}
     .filing p{position:relative;margin:0;font:500 18px/1.4 var(--sans)}
     .filing span{font-size:14px;color:var(--mute);font-weight:400}
     .call{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px 18px;margin:30px 6px 0;align-items:start}
